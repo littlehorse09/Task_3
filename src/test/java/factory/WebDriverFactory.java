@@ -9,6 +9,7 @@ public class WebDriverFactory {
 
     public static WebDriver createDriver() {
         String browser = System.getProperty("browser", "chrome").toLowerCase();
+        WebDriverManager.chromedriver().setup();
         WebDriver driver;
 
         switch (browser) {
@@ -17,16 +18,15 @@ public class WebDriverFactory {
                 driver = new ChromeDriver();
                 break;
             case "yandex":
-                WebDriverManager.chromedriver().setup();
+                WebDriverManager.chromedriver().driverVersion("140.0.7339.207").setup();
                 ChromeOptions options = new ChromeOptions();
-
                 options.setBinary("C:/Users/home/AppData/Local/Yandex/YandexBrowser/Application/browser.exe");
                 driver = new ChromeDriver(options);
                 break;
             default:
                 throw new IllegalArgumentException("Unsupported browser: " + browser);
-            }
-        return driver;
         }
+        return driver;
     }
+}
 
