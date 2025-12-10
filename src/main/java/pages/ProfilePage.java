@@ -13,6 +13,7 @@ public class ProfilePage {
     private By orderHistory = By.xpath("//a[.='История заказов']");
     private By constructorButton = By.xpath(".//p[text()='Конструктор']");
     private By logoButton = By.xpath(".//div[@class='AppHeader_header__logo__2D0X2']");
+    private By logoutButton = By.xpath(".//button[text()='Выход']");
 
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
@@ -38,5 +39,9 @@ public class ProfilePage {
 
     public void clickLogo() {
         driver.findElement(logoButton).click();
+    }
+
+    public void clickLogout() {
+        driver.findElement(logoutButton).click();
     }
 }
