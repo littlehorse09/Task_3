@@ -11,6 +11,8 @@ public class ProfilePage {
     private WebDriver driver;
 
     private By orderHistory = By.xpath("//a[.='История заказов']");
+    private By constructorButton = By.xpath(".//p[text()='Конструктор']");
+    private By logoButton = By.xpath(".//div[@class='AppHeader_header__logo__2D0X2']");
 
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
@@ -28,5 +30,13 @@ public class ProfilePage {
         new WebDriverWait(driver, Duration.ofSeconds(40))
                 .until(ExpectedConditions.visibilityOfElementLocated(orderHistory));
         System.out.println("Вход в ЛК успешен, кнопка 'История заказов' появилась");
+    }
+
+    public void clickConstructor() {
+        driver.findElement(constructorButton).click();
+    }
+
+    public void clickLogo() {
+        driver.findElement(logoButton).click();
     }
 }
