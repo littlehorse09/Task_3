@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.api.extension.ExtendWith;
 import pages.RegisterPage;
 import pages.LoginPage;
+import pages.MainPage;
 import utils.BrowserUtils;
 import methods.UserMethods;
 import org.openqa.selenium.WebDriver;
@@ -28,12 +29,14 @@ public class RegisterPageTest {
     private RegisterPage registerPage;
     private String accessToken;
     private LoginPage loginPage;
+    private MainPage mainPage;
 
     @BeforeEach
     void setUp() {
         driver = WebDriverFactory.createDriver();
         registerPage = new RegisterPage(driver);
         loginPage = new LoginPage(driver);
+        mainPage = new MainPage(driver);
         registerPage.open();
         driver.manage().window().maximize();
     }
@@ -66,7 +69,7 @@ public class RegisterPageTest {
 
         loginPage.open();
         loginPage.login(email, password);
-        loginPage.waitUntilLoggedIn();
+        mainPage.waitUntilLoggedIn();
 
         accessToken = BrowserUtils.waitForAccessToken(driver, Duration.ofSeconds(20));
         System.out.println("TOKEN из localStorage: " + accessToken);

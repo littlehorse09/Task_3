@@ -13,6 +13,7 @@ public class RegisterPage {
     private By passwordField = By.xpath(".//label[text()='Пароль']/../input");
     private By registerButton = By.xpath("//button[contains(text(),'Зарегистрироваться')]");
     private By passwordError = By.xpath(".//p[text()='Некорректный пароль']");
+    private By loginButton = By.xpath(".//a[text()='Войти']");
 
     public RegisterPage(WebDriver driver) {
         this.driver = driver;
@@ -42,6 +43,10 @@ public class RegisterPage {
 
     public void clickRegister() {
         driver.findElement(registerButton).click();
+    }
+
+    public void clickLogin() {
+        driver.findElement(loginButton).click();
     }
 
     public String getPasswordErrorText() {
