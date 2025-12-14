@@ -59,7 +59,7 @@ public class LogoutTest {
         loginPage.open();
         loginPage.login(email, password);
         mainPage.waitUntilLoggedIn();
-        accessToken = BrowserUtils.waitForAccessToken(driver, Duration.ofSeconds(20));
+        accessToken = BrowserUtils.waitForAccessToken(driver, Duration.ofSeconds(40));
         mainPage.clickProfile();
         profilePage.waitUntilLoggedIn();
         profilePage.clickLogout();

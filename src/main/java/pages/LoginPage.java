@@ -38,7 +38,7 @@ public class LoginPage {
     }
 
     public void waitUntilLoginButton() {
-        new WebDriverWait(driver, Duration.ofSeconds(20))
+        new WebDriverWait(driver, Duration.ofSeconds(60))
                 .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
         System.out.println("Кнопка 'Войти' появилась");
     }

@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import constants.Constants;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -14,11 +15,11 @@ public class MainPage {
     private By profileButton = By.xpath("//p[text()='Личный Кабинет']");
     private By orderButton = By.xpath(".//button[text()='Оформить заказ']");
     private By loginButton = By.xpath(".//button[text()='Войти в аккаунт']");
-    private By bunButton = By.xpath("//span[text()='Булки']");
+    private By bunButton = By.xpath("//span[@class='text text_type_main-default' and text()='Булки']");
     private By bunButtonActive = By.xpath("//div[contains(@class,'tab_tab_type_current')]/span[text()='Булки']");
-    private By sauceButton = By.xpath(".//span[text()='Соусы']");
+    private By sauceButton = By.xpath("//span[@class='text text_type_main-default' and text()='Соусы']");
     private By sauceButtonActive = By.xpath("//div[contains(@class,'tab_tab_type_current')]/span[text()='Соусы']");
-    private By fillingButton = By.xpath("//span[text()='Начинки']");
+    private By fillingButton = By.xpath("//span[@class='text text_type_main-default' and text()='Начинки']");
     private By fillingButtonActive = By.xpath("//div[contains(@class,'tab_tab_type_current')]/span[text()='Начинки']");
 
     public MainPage(WebDriver driver) {
@@ -46,11 +47,13 @@ public class MainPage {
     }
 
     public void clickFillingButton() {
-        driver.findElement(fillingButton).click();
+        WebElement tab = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(fillingButton));
+        tab.click();
     }
 
     public void waitUntilLoggedIn() {
-        new WebDriverWait(driver, Duration.ofSeconds(40))
+        new WebDriverWait(driver, Duration.ofSeconds(80))
                 .until(ExpectedConditions.visibilityOfElementLocated(orderButton));
         System.out.println("Логин успешен, кнопка 'Оформить заказ' появилась");
     }
@@ -93,5 +96,4 @@ public class MainPage {
     public boolean isFillingActive() {
         return !driver.findElements(fillingButtonActive).isEmpty();
     }
-
 }

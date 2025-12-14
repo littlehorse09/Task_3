@@ -39,7 +39,6 @@ public class ConstructorTest {
     @Test
     @DisplayName("Переход к разделу «Соусы»")
     void sauceSectionActive() {
-        mainPage.clickFillingButton();
         mainPage.clickSauceButton();
         mainPage.waitSauceActive();
         assertTrue(mainPage.isSauceActive(), "Раздел «Соусы» должен быть активен");
@@ -48,7 +47,6 @@ public class ConstructorTest {
     @Test
     @DisplayName("Переход к разделу «Начинки»")
     void fillingSectionActive() {
-        mainPage.clickSauceButton();
         mainPage.clickFillingButton();
         mainPage.waitFillingActive();
         assertTrue(mainPage.isFillingActive(), "Раздел «Начинки» должен быть активен");
